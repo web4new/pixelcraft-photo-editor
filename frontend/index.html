@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelCraft Photo Editor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/tablet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-image"></i>
+                </div>
+                <h1>PixelCraft Photo Editor</h1>
+            </div>
+            
+            <nav class="main-nav">
+                <button class="btn-primary" id="newProjectBtn">
+                    <i class="fas fa-plus"></i> New Project
+                </button>
+                <button class="btn-secondary" id="templatesBtn">
+                    <i class="fas fa-th"></i> Templates
+                </button>
+            </nav>
+            
+            <div class="recent-edits">
+                <h3>Recent Edits</h3>
+                <div id="recentImagesList" class="recent-list">
+                    <!-- Recent images will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="start-section">
+                <h2>Start a new project</h2>
+                <p class="subtitle">Upload an image or select a popular aspect ratio to begin.</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Upload Image</p>
+                    <p class="hint">or drag and drop a file here</p>
+                    <button class="btn-upload" id="selectFileBtn">Select from computer</button>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+                
+                <div class="aspect-ratios">
+                    <h3>Aspect Ratios</h3>
+                    <div class="ratio-buttons">
+                        <button class="ratio-btn active" data-ratio="custom">Custom</button>
+                        <button class="ratio-btn" data-ratio="1:1">Instagram Post (1:1)</button>
+                        <button class="ratio-btn" data-ratio="9:16">Story (9:16)</button>
+                        <button class="ratio-btn" data-ratio="16:9">YouTube (16:9)</button>
+                        <button class="ratio-btn" data-ratio="4:3">Facebook Post (4:3)</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="continue-section">
+                <h2>Continue Editing</h2>
+                <div class="recent-projects" id="recentProjects">
+                    <!-- Recent projects will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing image...</p>
+    </div>
+    
+    <script src="js/api/api-client.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

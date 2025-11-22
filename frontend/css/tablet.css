@@ -1,0 +1,156 @@
+/* Tablet Styles - 768px to 1024px */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+        padding: 1.5rem;
+    }
+    
+    .main-content {
+        padding: 2rem 1.5rem;
+    }
+    
+    .start-section h2, .continue-section h2 {
+        font-size: 1.75rem;
+    }
+    
+    .upload-area {
+        padding: 3rem 1.5rem;
+    }
+    
+    .ratio-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .recent-projects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+    
+    .project-thumb {
+        height: 180px;
+    }
+    
+    /* Larger touch targets for tablet */
+    button, .btn-primary, .btn-secondary, .btn-upload, .ratio-btn {
+        min-height: 48px;
+        padding: 0.875rem 1.25rem;
+    }
+
+    /* ============================================
+       EDITOR TABLET STYLES
+       ============================================ */
+
+    /* Header */
+    .editor-header {
+        padding: 0.625rem 1.25rem;
+    }
+
+    .header-center {
+        font-size: 0.8rem;
+    }
+
+    .btn-export {
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    /* Left Sidebar */
+    .left-sidebar {
+        width: 70px;
+        padding: 0.75rem 0.5rem;
+    }
+
+    .group-btn {
+        padding: 0.625rem 0.25rem;
+        font-size: 0.7rem;
+    }
+
+    .group-btn i {
+        font-size: 1.1rem;
+    }
+
+    .group-btn span {
+        font-size: 0.65rem;
+    }
+
+    /* Canvas Area */
+    .canvas-area {
+        flex: 1;
+    }
+
+    /* Right Panel */
+    .right-panel {
+        width: 280px;
+    }
+
+    .panel-body {
+        padding: 1.25rem;
+    }
+
+    /* Footer */
+    .editor-footer {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .footer-btn {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    /* Mobile Dock - Hidden on tablet */
+    .mobile-dock {
+        display: none !important;
+    }
+
+    /* Export Modal */
+    .export-modal-content {
+        width: 85%;
+        max-width: 800px;
+    }
+
+    .modal-body {
+        gap: 1.5rem;
+    }
+
+    .export-options {
+        width: 320px;
+    }
+
+    /* Panel adjustments */
+    .slider-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .input-group {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Tablet landscape optimization */
+@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    .sidebar {
+        width: 200px;
+    }
+    
+    .main-content {
+        padding: 1.5rem;
+    }
+
+    .left-sidebar {
+        width: 60px;
+    }
+
+    .right-panel {
+        width: 260px;
+    }
+
+    .editor-header {
+        padding: 0.5rem 1rem;
+    }
+
+    .editor-footer {
+        padding: 0.375rem 0.5rem;
+        min-height: 36px;
+    }
+}

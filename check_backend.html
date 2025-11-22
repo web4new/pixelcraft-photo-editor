@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Checker - PixelCraft</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .status {
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: #2a2a2a;
+        }
+        .success {
+            background: #2d5a2d;
+        }
+        .error {
+            background: #5a2d2d;
+        }
+        button {
+            padding: 10px 20px;
+            background: #3A7BC8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2d6ba8;
+        }
+        pre {
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Backend Connection Checker</h1>
+    <button onclick="checkBackend()">Check Backend Status</button>
+    <div id="results"></div>
+
+    <script>
+        async function checkBackend() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="status">Checking...</div>';
+
+            const backendUrl = 'http://localhost:8000';
+            
+            try {
+                // Check if backend is accessible
+                const response = await fetch(`${backendUrl}/api/images/recent?limit=1`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultsDiv.innerHTML = `
+                        <div class="status success">
+                            <h2>✅ Backend is Running!</h2>
+                            <p>Backend URL: ${backendUrl}</p>
+                            <p>Status: Connected</p>
+                            <p>Recent images count: ${data.length || 0}</p>
+                        </div>
+                    `;
+                } else {
+                    resultsDiv.innerHTML = `
+                        <div class="status error">
+                            <h2>⚠️ Backend Responded with Error</h2>
+                            <p>Status Code: ${response.status}</p>
+                            <p>Please check backend logs</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="status error">
+                        <h2>❌ Cannot Connect to Backend</h2>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p><strong>Backend URL:</strong> ${backendUrl}</p>
+                        <h3>To fix this:</h3>
+                        <ol>
+                            <li>Make sure the backend server is running</li>
+                            <li>Run: <code>python start_backend.bat</code> (Windows) or <code>./start_backend.sh</code> (Linux/Mac)</li>
+                            <li>Check that the backend is listening on port 8000</li>
+                            <li>Verify there are no firewall issues blocking localhost:8000</li>
+                        </ol>
+                        <pre>${error.stack || error}</pre>
+                    </div>
+                `;
+            }
+        }
+
+        // Auto-check on load
+        window.addEventListener('load', checkBackend);
+    </script>
+</body>
+</html>
+
