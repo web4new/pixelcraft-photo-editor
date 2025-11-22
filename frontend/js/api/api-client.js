@@ -14,7 +14,7 @@ const getApiBaseUrl = () => {
     
     // For now, return empty string to use frontend-only mode
     // After deploying backend, replace with your backend URL:
-    return ''; // ← UPDATE THIS: 'https://your-backend.railway.app'
+    return 'pixelcraft-photo-editor-production.up.railway.app'; // ← UPDATE THIS: 'https://your-backend.railway.app'
 };
 
 const API_BASE_URL = getApiBaseUrl();
